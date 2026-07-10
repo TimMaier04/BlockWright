@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+    <div class="menu-bar">
+        <button id="runBtn" class="controls">Test ausführen</button>
+        <button id="exportBtn" class="controls">Test exportieren</button>
+        <button id="loadBtn" class="controls">Test importieren</button>
+
+        <input id="fileInput" class="controls" type="file" style="display: none;">
+        <div class="menu-group controls">
+            <label for="retry-select">Max Retries:</label>
+            <input type="number" id="retry-select" value="0" min="0" max="5">
+        </div>
+
+        <div class="menu-group controls" >
+            <label>Browsers:</label>
+            <label><input type="checkbox" class="browser-check" value="chromium" checked> Chromium</label>
+            <label><input type="checkbox" class="browser-check" value="firefox"> Firefox</label>
+        </div>
+    </div>
+    
+    <div id="messageBox" style="display: none; z-index: 1; position:fixed; top:50px; right:50px; color:#fff; padding:10px;">
+    </div>
+
+    <!-- SCRIPT IMPORTS NEEDED BECAUSE NODE_MODULES NOT AVAILABLE FOR ESMODULES-->
+    <script src="../../node_modules/blockly/blockly_compressed.js"></script>
+    <script src="../../node_modules/blockly/blocks_compressed.js"></script>
+    <script src="../../node_modules/blockly/javascript_compressed.js"></script>
+    <script src="../../node_modules/blockly/msg/de.js"></script>
+
+    <script type="module" src="./renderer.js"></script>
+
+    
+    <div id="blocklyDiv"></div>
+</body>
+</html>

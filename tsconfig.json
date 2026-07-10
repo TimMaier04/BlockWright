@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Wichtig für Electron Stabilität 
+    "target": "ESNext",
+    "moduleResolution": "node",
+    
+    // Bibliotheken für Node + Browser (Playwright braucht beides)
+    "lib": ["ESNext", "DOM"],
+    "types": ["node"],
+
+    "sourceMap": true,
+    "declaration": true,
+    
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true, // Erlaubt saubere Imports von CommonJS Modulen
+    "skipLibCheck": true,
+    
+    "jsx": "react-jsx"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "tests"]
+}
